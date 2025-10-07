@@ -1,0 +1,30 @@
+name: history_app
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.4  # Ensure this is compatible with all plugins
+
+dependencies:
+  flutter:
+    sdk: flutter
+  timeline_tile: ^2.0.0  # Check if this version supports your Flutter version
+  cupertino_icons: ^1.0.8  # Fine, as it is still compatible with newer Flutter versions
+  arcore_flutter_plugin: ^0.1.0  # Consider checking for an updated version
+  webview_flutter: ^4.2.2
+  url_launcher: ^6.1.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: Cinzel
+      fonts:
+        - asset: assets/fonts/Cinzel-Regular.ttf  # Ensure this path is correct

@@ -1,0 +1,53 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.history_app"  // Ensure the namespace matches your package
+    compileSdkVersion 34  // Automatically populated by Flutter
+    ndkVersion = "28.0.12674087"  // Also populated automatically
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    defaultConfig {
+        applicationId = "com.example.history_app"  // Ensure this is the same as the namespace
+        minSdkVersion 24  // Populated by Flutter
+        targetSdkVersion 34  // Populated by Flutter
+        versionCode = flutter.versionCode  // Populated by Flutter
+        versionName = flutter.versionName  // Populated by Flutter
+    }
+
+    signingConfigs {
+        release {
+            // Define the path to your keystore file and other keystore details.
+            keyAlias 'manish'  // Replace with your actual key alias
+            keyPassword 'Manish04#'  // Replace with your actual key password
+            storeFile file('my-release-key.jks')  // Replace with the correct path to your keystore file
+            storePassword 'Manish04#'  // Replace with your actual keystore password
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release  // Use the release signing configuration
+
+            // Optional: Enable code shrinking and resource shrinking for release build
+            minifyEnabled false  // Set to true if you want to enable code shrinking (using ProGuard/R8)
+            shrinkResources false  // Set to true if you want to remove unused resources
+        }
+    }
+}
+
+flutter {
+    source = "../.."  // Ensure this points to the correct Flutter project directory
+}
